@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from '../config/api';
 
 function TopProducts() {
   const [topProducts, setTopProducts] = useState([]);
@@ -7,8 +8,8 @@ function TopProducts() {
   useEffect(() => {
     const fetchTopProducts = async () => {
       try {
-        const salesRes = await axios.get("http://localhost:5187/sales");
-        const productsRes = await axios.get("http://localhost:5187/products");
+        const salesRes = await axios.get(API_BASE_URL + "/sales");
+        const productsRes = await axios.get(API_BASE_URL + "/products");
 
         const sales = salesRes.data;
         const products = productsRes.data;

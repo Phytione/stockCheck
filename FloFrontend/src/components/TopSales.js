@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 
 const TopSales = () => {
   const [topProducts, setTopProducts] = useState([]);
@@ -8,17 +9,17 @@ const TopSales = () => {
 
   useEffect(() => {
     // En çok satan ürünleri çek
-    axios.get('http://localhost:5187/top-selling-products')
+    axios.get(API_BASE_URL + '/top-selling-products')
       .then(res => setTopProducts(res.data))
       .catch(err => console.error('En çok satan ürünler çekilemedi:', err));
 
     // En çok satan kategorileri çek
-    axios.get('http://localhost:5187/top-selling-categories')
+    axios.get(API_BASE_URL + '/top-selling-categories')
       .then(res => setTopCategories(res.data))
       .catch(err => console.error('En çok satan kategoriler çekilemedi:', err));
 
     // En çok satan markaları çek
-    axios.get('http://localhost:5187/top-selling-brands')
+    axios.get(API_BASE_URL + '/top-selling-brands')
       .then(res => setTopBrands(res.data))
       .catch(err => console.error('En çok satan markalar çekilemedi:', err));
   }, []);

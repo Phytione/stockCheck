@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 import '../styles/components/AddSale.css';
 
 const capitalize = (str) => {
@@ -23,7 +24,7 @@ const AddSale = ({ onSaleAdded }) => { // onSaleAdded prop'u eklendi
 
   // Ürünleri çek ve tekleştir
   useEffect(() => {
-    axios.get('http://localhost:5187/products')
+    axios.get(API_BASE_URL + '/products')
       .then(res => {
         const uniqueMap = {};
         res.data.forEach(p => {
@@ -46,7 +47,7 @@ const AddSale = ({ onSaleAdded }) => { // onSaleAdded prop'u eklendi
     const product = products.find(p => p.id === parseInt(productId, 10));
     setSelectedProduct(product);
 
-    axios.get(`http://localhost:5187/products/${productId}/sizes`)
+    axios.get(`${API_BASE_URL}/products/${productId}/sizes`)
       .then(res => setSizes(res.data))
       .catch(err => console.error('Beden bilgileri çekilemedi:', err));
   }, [productId, products]);
@@ -73,10 +74,10 @@ const AddSale = ({ onSaleAdded }) => { // onSaleAdded prop'u eklendi
         quantity: parseInt(quantity, 10),
         date: new Date().toISOString(),
       };
-      
-      const res = await axios.post('http://localhost:5187/sales', sale);
+
+      await axios.post(API_BASE_URL + '/sales', sale);
       setSuccessMessage('Satış başarıyla kaydedildi!');
-      
+
       // Formu temizle
       setProductId('');
       setSize('');
@@ -96,18 +97,24 @@ const AddSale = ({ onSaleAdded }) => { // onSaleAdded prop'u eklendi
   };
 
   return (
-    <div className="add-sale-container">
-      <h3 className="add-sale-title">Satış Ekle</h3>
+    <section className="add-sale-container">
+      <div className="editor-heading">
+        <div>
+          <span className="editor-eyebrow">Satış işlemi</span>
+          <h3 className="add-sale-title">Yeni satış oluştur</h3>
+          <p>Ürün, beden ve miktarı seçerek satış kaydı oluşturun.</p>
+        </div>
+      </div>
 
       {successMessage && <div className="success-message">{successMessage}</div>}
       {errorMessage && <div className="error-message">{errorMessage}</div>}
 
       <form onSubmit={handleSubmit} className="add-sale-form">
-        <label className="form-label">Ürün Seç</label>
-        <select 
+        <label className="form-label">Ürün</label>
+        <select
           className="form-select"
-          value={productId} 
-          onChange={e => setProductId(e.target.value)} 
+          value={productId}
+          onChange={e => setProductId(e.target.value)}
           required
         >
           <option value="">Ürün seç</option>
@@ -118,11 +125,11 @@ const AddSale = ({ onSaleAdded }) => { // onSaleAdded prop'u eklendi
           ))}
         </select>
 
-        <label className="form-label">Beden Seç</label>
-        <select 
+        <label className="form-label">Beden</label>
+        <select
           className="form-select"
-          value={size} 
-          onChange={e => setSize(e.target.value)} 
+          value={size}
+          onChange={e => setSize(e.target.value)}
           required
           disabled={!productId}
         >
@@ -135,17 +142,17 @@ const AddSale = ({ onSaleAdded }) => { // onSaleAdded prop'u eklendi
         </select>
 
         <label className="form-label">Miktar</label>
-        <input 
+        <input
           className="form-input"
-          type="number" 
-          placeholder="Miktar" 
-          value={quantity} 
-          onChange={e => setQuantity(e.target.value)} 
-          required 
+          type="number"
+          placeholder="Satılacak adet"
+          value={quantity}
+          onChange={e => setQuantity(e.target.value)}
+          required
           min="1"
         />
 
-        <button 
+        <button
           className="form-button"
           type="submit"
           disabled={loading}
@@ -153,7 +160,7 @@ const AddSale = ({ onSaleAdded }) => { // onSaleAdded prop'u eklendi
           {loading ? 'Kaydediliyor...' : 'Satışı Kaydet'}
         </button>
       </form>
-    </div>
+    </section>
   );
 };
 

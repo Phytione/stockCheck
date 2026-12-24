@@ -1,21 +1,28 @@
 /* SaleList.css */
 
 .sale-list-container {
-  background-color: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin-top: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15,23,42,.07);
 }
 
+.list-heading { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 14px; }
+.list-heading .editor-eyebrow { display: block; margin-bottom: 3px; }
 .list-title {
-  text-align: center;
-  color: #333;
-  margin-bottom: 25px;
-  font-size: 2rem;
-  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  color: #172033;
+  font-size: 1.35rem;
+  font-weight: 750;
 }
+
+.record-count { border-radius: 99px; background: #eff6ff; color: #1d4ed8; padding: 6px 10px; font-size: .75rem; font-weight: 750; }
+.table-tools { padding: 0 22px 14px; }
+.table-tools input { max-width: 320px; background: #f8fafc; }
+.table-scroll { overflow-x: auto; border-top: 1px solid #e2e8f0; }
+.table-empty { padding: 32px; text-align: center; color: #64748b; }
 
 .sale-table {
   width: 100%;
@@ -24,20 +31,23 @@
 }
 
 .sale-table th, .sale-table td {
-  padding: 12px 15px;
+  padding: 13px 15px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .sale-table th {
-  background-color: #f8f8f8;
-  color: #555;
-  font-weight: bold;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: .75rem;
+  font-weight: 750;
   text-transform: uppercase;
 }
 
+.quantity-badge { display: inline-flex; min-width: 34px; justify-content: center; border-radius: 99px; background: #eff6ff; color: #1d4ed8; padding: 4px 8px; font-size: .78rem; font-weight: 800; }
+
 .sale-table tr:hover {
-  background-color: #f4f4f4;
+  background: #f8fafc;
 }
 
 .info-message {

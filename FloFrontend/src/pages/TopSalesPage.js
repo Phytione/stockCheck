@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -40,9 +41,9 @@ const TopSalesPage = () => {
     const fetchTopSales = async () => {
       try {
         const [productRes, categoryRes, brandRes] = await Promise.all([
-          axios.get('http://localhost:5187/top-selling-products'),
-          axios.get('http://localhost:5187/top-selling-categories'),
-          axios.get('http://localhost:5187/top-selling-brands')
+          axios.get(API_BASE_URL + '/top-selling-products'),
+          axios.get(API_BASE_URL + '/top-selling-categories'),
+          axios.get(API_BASE_URL + '/top-selling-brands')
         ]);
 
         setTopProducts(productRes.data);

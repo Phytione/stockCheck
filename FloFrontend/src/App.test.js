@@ -1,8 +1,17 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+jest.mock('axios', () => ({
+  __esModule: true,
+  default: {
+    defaults: {},
+    get: () => Promise.resolve({ data: [] }),
+    post: () => Promise.resolve({ data: {} }),
+    delete: () => Promise.resolve({ data: {} }),
+  },
+}));
+
+test('renders the stock management application', async () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Ürün Yönetimi' })).toBeInTheDocument();
 });

@@ -1,26 +1,17 @@
 /* src/styles/pages/TopSalesPage.css */
 
 .top-sales-page-container {
-  padding: 20px;
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
 }
 
-.section-title {
-  text-align: center;
-  margin-bottom: 40px;
-  font-size: 2.5rem;
-  color: #333;
-}
-
 .chart-container {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto 50px auto;
+  margin-bottom: 24px;
   padding: 20px;
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15,23,42,.05);
 }
 
 .table-title {
@@ -32,9 +23,10 @@
 
 .sales-table-container {
   overflow-x: auto;
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15,23,42,.05);
 }
 
 .sales-table {
@@ -43,13 +35,13 @@
 }
 
 .sales-table thead tr {
-  background-color: #f2f2f2;
+  background: #f8fafc;
 }
 
 .sales-table th, .sales-table td {
   text-align: left;
-  padding: 12px 15px;
-  border-bottom: 1px solid #ddd;
+  padding: 13px 15px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .sales-table th {
@@ -58,7 +50,7 @@
 }
 
 .sales-table tbody tr:hover {
-  background-color: #f5f5f5;
+  background: #f8fafc;
 }
 
 .sales-table td.no-data {

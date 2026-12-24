@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 import '../styles/components/AddProduct.css';
 
 const capitalize = (str) => {
@@ -28,7 +29,7 @@ const AddProduct = ({ onProductAdded }) => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    axios.get('http://localhost:5187/products')
+    axios.get(API_BASE_URL + '/products')
       .then(res => {
         const uniqueBrands = [...new Set(res.data.map(p => p.brand))];
         const uniqueCategories = [...new Set(res.data.map(p => p.category))];
@@ -68,7 +69,7 @@ const AddProduct = ({ onProductAdded }) => {
         stock: parseInt(product.stock, 10),
       };
 
-      await axios.post('http://localhost:5187/products', formattedProduct);
+      await axios.post(API_BASE_URL + '/products', formattedProduct);
       setSuccessMessage('Ürün başarıyla eklendi!');
       
       setProduct({
@@ -100,85 +101,62 @@ const AddProduct = ({ onProductAdded }) => {
   };
 
   return (
-    <div className="add-product-container">
-      <h3 className="add-product-title">Yeni Ürün Ekle</h3>
-      {/* Mesaj alanları güncellendi */}
+    <section className="add-product-container">
+      <div className="editor-heading">
+        <div>
+          <span className="editor-eyebrow">Ürün kataloğu</span>
+          <h3 className="add-product-title">Yeni ürün ekle</h3>
+          <p>Ürün varyantını ve başlangıç stokunu kaydedin.</p>
+        </div>
+      </div>
       {successMessage && <div className="success-message">{successMessage}</div>}
       {errorMessage && <div className="error-message">{errorMessage}</div>}
       
       <form onSubmit={handleSubmit} className="add-product-form">
-        <input 
-          className="form-input"
-          placeholder="Ürün Adı" 
-          type="text" 
-          name="name" 
-          value={product.name} 
-          onChange={handleChange} 
-          required 
-        />
-        <input 
-          className="form-input"
-          placeholder="Marka Seçin veya Yazın" 
-          type="text" 
-          name="brand" 
-          list="brand-list" 
-          value={product.brand} 
-          onChange={handleChange} 
-          required 
-        />
+        <label className="field-group field-wide">
+          <span>Ürün adı</span>
+          <input className="form-input" type="text" name="name" value={product.name} onChange={handleChange} placeholder="Örn. Air Max" required />
+        </label>
+        <label className="field-group">
+          <span>Marka</span>
+          <input className="form-input" type="text" name="brand" list="brand-list" value={product.brand} onChange={handleChange} placeholder="Marka seçin veya yazın" required />
+        </label>
         <datalist id="brand-list">
           {brands.map(brand => (
             <option key={brand} value={brand}>{capitalize(brand)}</option>
           ))}
         </datalist>
-        <input 
-          className="form-input"
-          placeholder="Beden" 
-          type="text" 
-          name="size" 
-          value={product.size} 
-          onChange={handleChange} 
-          required 
-        />
-        <input 
-          className="form-input"
-          placeholder="Fiyat (TL)" 
-          type="number" 
-          name="price" 
-          step="0.01"
-          value={product.price} 
-          onChange={handleChange} 
-          required 
-        />
-        <input 
-          className="form-input"
-          placeholder="Kategori Seçin veya Yazın" 
-          type="text" 
-          name="category" 
-          list="category-list" 
-          value={product.category} 
-          onChange={handleChange} 
-          required 
-        />
+        <label className="field-group">
+          <span>Kategori</span>
+          <input className="form-input" type="text" name="category" list="category-list" value={product.category} onChange={handleChange} placeholder="Kategori seçin veya yazın" required />
+        </label>
         <datalist id="category-list">
           {categories.map(category => (
             <option key={category} value={category}>{capitalize(category)}</option>
           ))}
         </datalist>
-        <input 
-          className="form-input"
-          placeholder="Stok Adedi" 
-          type="number" 
-          name="stock" 
-          value={product.stock} 
-          onChange={handleChange} 
-          required 
-        />
-        <button type="submit" className="form-button">
-          {loading ? 'Ekleniyor...' : 'Ekle'}
-        </button>
+        <label className="field-group">
+          <span>Beden</span>
+          <input className="form-input" type="text" name="size" value={product.size} onChange={handleChange} placeholder="Örn. 42" required />
+        </label>
+        <label className="field-group">
+          <span>Fiyat</span>
+          <div className="input-with-suffix">
+            <input className="form-input" type="number" name="price" step="0.01" value={product.price} onChange={handleChange} placeholder="0,00" required />
+            <span>TL</span>
+          </div>
+        </label>
+        <label className="field-group field-wide">
+          <span>Başlangıç stoku</span>
+          <input className="form-input" type="number" name="stock" value={product.stock} onChange={handleChange} placeholder="Adet" required />
+        </label>
+        <div className="form-actions field-wide">
+          <button type="submit" className="form-button" disabled={loading}>
+            {loading ? 'Ekleniyor...' : 'Ürün Oluştur'}
+          </button>
+        </div>
       </form>
-    </div>
+    </section>
   );
 };
 

@@ -1,59 +1,63 @@
 /* AddProduct.css */
 
 .add-product-container {
-  background-color: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  max-width: 500px;
-  margin: 40px auto;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fff;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(15,23,42,.07);
 }
 
+.editor-heading { margin-bottom: 20px; }
+.editor-heading p { margin: 5px 0 0; color: #64748b; font-size: .86rem; }
+.editor-eyebrow { color: #2563eb; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+
 .add-product-title {
-  text-align: center;
-  color: #333;
-  margin-bottom: 25px;
-  font-size: 2rem;
-  font-weight: 600;
+  margin: 3px 0 0;
+  color: #172033;
+  font-size: 1.35rem;
+  font-weight: 750;
 }
 
 .add-product-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
+.field-wide { grid-column: 1 / -1; }
+.field-group { display: grid; gap: 7px; color: #475569; font-size: .78rem; font-weight: 750; }
+.input-with-suffix { position: relative; }
+.input-with-suffix .form-input { padding-right: 38px; }
+.input-with-suffix > span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: .78rem; }
+.form-actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+
 .form-input, .form-select {
-  padding: 12px 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.3s;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  font-size: 0.92rem;
   width: 100%;
-  box-sizing: border-box; /* Padding ve border'ı genişliğe dahil eder */
+  box-sizing: border-box;
 }
 
 .form-input:focus, .form-select:focus {
   outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+  border-color: #93b4fa;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.13);
 }
 
 .form-button {
-  padding: 15px;
-  background-color: #007bff;
+  background: #2563eb;
   color: #fff;
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s, transform 0.2s;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  min-width: 145px;
 }
 
 .form-button:hover:not(:disabled) {
-  background-color: #0056b3;
-  transform: translateY(-2px);
+  background: #1d4ed8;
+  transform: translateY(-1px);
 }
 
 .form-button:disabled {
@@ -81,4 +85,9 @@
   margin-bottom: 20px;
   text-align: center;
   font-weight: bold;
+}
+
+@media (max-width: 520px) {
+  .add-product-form { grid-template-columns: 1fr; }
+  .field-group, .field-wide { grid-column: 1; }
 }

@@ -1,9 +1,16 @@
 import React from 'react';
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
-import { FaBoxes, FaShoppingCart, FaChartBar, FaTag, FaHome } from 'react-icons/fa';
+import { FaBoxes, FaShoppingCart, FaChartBar, FaTag } from 'react-icons/fa';
+import axios from 'axios';
+import { API_BASE_URL } from './config/api';
 
-const Layout = () => {
+const Layout = ({ roles = [] }) => {
   const location = useLocation();
+
+  const handleLogout = async () => {
+    await axios.post(`${API_BASE_URL}/auth/logout`);
+    window.location.reload();
+  };
 
   return (
     <div className="layout">
@@ -40,6 +47,10 @@ const Layout = () => {
             </li>
           </ul>
         </nav>
+        <div className="sidebar-footer">
+          <span>{roles.join(', ')}</span>
+          <button type="button" onClick={handleLogout}>Çıkış Yap</button>
+        </div>
       </div>
 
       {/* Ana içerik alanı */}

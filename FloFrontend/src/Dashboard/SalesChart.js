@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
 
 const SalesChart = () => {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5187/sales/summary')
+    axios.get(API_BASE_URL + '/sales/summary')
       .then(res => {
         // API’den gelen quantity’yi totalSold’a çeviriyoruz
         const chartData = res.data.map(item => ({

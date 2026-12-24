@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 import '../styles/components/ProductList.css';
 
 // Metinleri düzgün hale getiren yardımcı fonksiyon
@@ -12,12 +13,13 @@ const capitalize = (str) => {
 
 const ProductList = ({ onUpdate }) => {
   const [products, setProducts] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get('http://localhost:5187/products');
+      const res = await axios.get(API_BASE_URL + '/products');
       setProducts(res.data);
       setLoading(false);
     } catch (err) {
@@ -34,7 +36,7 @@ const ProductList = ({ onUpdate }) => {
   const handleDelete = async (id) => {
     if (window.confirm('Bu ürünü silmek istediğinizden emin misiniz?')) {
       try {
-        await axios.delete(`http://localhost:5187/products/${id}`);
+        await axios.delete(`${API_BASE_URL}/products/${id}`);
         // Ürün silindikten sonra listeyi otomatik olarak güncelle
         fetchProducts(); 
       } catch (err) {
@@ -56,13 +58,34 @@ const ProductList = ({ onUpdate }) => {
     return <div className="info-message">Henüz hiç ürün eklenmemiş.</div>;
   }
 
+  const visibleProducts = products.filter(p =>
+    [p.name, p.brand, p.category, p.size]
+      .some(value => String(value).toLowerCase().includes(searchTerm.toLowerCase()))
+  );
+
   return (
-    <div className="product-list-container">
-      <h3 className="list-title">Mevcut Ürünler</h3>
-      <table className="product-table">
+    <section className="product-list-container">
+      <div className="list-heading">
+        <div>
+          <span className="editor-eyebrow">Envanter</span>
+          <h3 className="list-title">Mevcut ürünler</h3>
+        </div>
+        <span className="record-count">{products.length} kayıt</span>
+      </div>
+      <div className="table-tools">
+        <input
+          type="search"
+          value={searchTerm}
+          onChange={event => setSearchTerm(event.target.value)}
+          placeholder="Ürün, marka veya kategori ara..."
+          aria-label="Ürün ara"
+        />
+      </div>
+      <div className="table-scroll">
+        <table className="product-table">
         <thead>
           <tr>
-            <th>Ürün Adı</th>
+            <th>Ürün</th>
             <th>Marka</th>
             <th>Kategori</th>
             <th>Beden</th>
@@ -72,15 +95,15 @@ const ProductList = ({ onUpdate }) => {
           </tr>
         </thead>
         <tbody>
-          {products.map(p => (
+          {visibleProducts.map(p => (
             <tr key={p.id}>
-              <td>{capitalize(p.name)}</td>
+              <td><strong>{capitalize(p.name)}</strong></td>
               <td>{capitalize(p.brand)}</td>
               <td>{capitalize(p.category)}</td>
               <td>{p.size}</td>
-              <td>{p.price}₺</td>
-              <td>{p.stock}</td>
-              <td>
+              <td>{Number(p.price).toLocaleString('tr-TR')} ₺</td>
+              <td><span className={p.stock <= 5 ? 'stock-badge low' : 'stock-badge'}>{p.stock}</span></td>
+              <td className="table-action">
                 <button 
                   className="delete-button" 
                   onClick={() => handleDelete(p.id)}
@@ -91,8 +114,10 @@ const ProductList = ({ onUpdate }) => {
             </tr>
           ))}
         </tbody>
-      </table>
-    </div>
+        </table>
+        {visibleProducts.length === 0 && <div className="table-empty">Arama sonucu bulunamadı.</div>}
+      </div>
+    </section>
   );
 };
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 import '../styles/components/StockList.css'; 
 
 const capitalize = (str) => {
@@ -11,26 +12,17 @@ const capitalize = (str) => {
 
 const StockList = () => {
   const [products, setProducts] = useState([]);
-  const [sales, setSales] = useState([]);
   const [category, setCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState(''); // Arama terimi için yeni state
   const [selectedSizes, setSelectedSizes] = useState({});
 
   useEffect(() => {
-    axios.get('http://localhost:5187/products')
+    axios.get(API_BASE_URL + '/products')
       .then(res => setProducts(res.data))
-      .catch(err => console.error(err));
-
-    axios.get('http://localhost:5187/sales')
-      .then(res => setSales(res.data))
       .catch(err => console.error(err));
   }, []);
 
   const categories = ['All', ...new Set(products.map(p => p.category))];
-
-  const getSoldQuantity = (productId) =>
-    sales.filter(s => s.productId === productId)
-         .reduce((sum, s) => sum + s.quantity, 0);
 
   // Filtreleme ve arama mantığı güncellendi
   const filteredProducts = products.filter(p => {
@@ -52,11 +44,10 @@ const StockList = () => {
       };
     }
     
-    const sold = getSoldQuantity(p.id);
     groupedProducts[key].variants.push({
       id: p.id,
       size: p.size,
-      stock: Math.max(p.stock - sold, 0)
+      stock: p.stock
     });
   });
 
