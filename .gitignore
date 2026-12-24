@@ -1,0 +1,8 @@
+[Bb]in/
+[Oo]bj/
+node_modules/
+FloFrontend/build/
+TestResults/
+*.user
+*.suo
+.DS_Store

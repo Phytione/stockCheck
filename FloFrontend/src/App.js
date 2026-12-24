@@ -38,7 +38,7 @@ function App() {
   if (!authenticated) return <LoginPage onLogin={() => setAuthenticated(true)} />;
 
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Routes>
         <Route path="/" element={<Layout roles={roles} />}>
           <Route index element={<ProductsPage />} />
